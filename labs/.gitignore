@@ -9,3 +9,6 @@ participant.py
 **.docx
 *.pem
 participant.py
+AGENTS.md
+.codex
+.claude
