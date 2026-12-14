@@ -1,0 +1,11 @@
+.venv/
+.state/
+.state-run-*/
+__pycache__/
+participant.py
+.env
+**.ppt
+**.pptx
+**.docx
+*.pem
+participant.py

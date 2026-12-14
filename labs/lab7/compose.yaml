@@ -1,0 +1,61 @@
+name: mcp-training-agents
+
+x-sandbox: &sandbox
+  image: mcp-training-agents:lab
+  user: "65532:65532"
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  environment:
+    PYTHONDONTWRITEBYTECODE: "1"
+
+x-worker: &worker
+  <<: *sandbox
+  healthcheck:
+    test:
+      - CMD
+      - python
+      - -c
+      - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)"
+    interval: 2s
+    timeout: 3s
+    retries: 12
+
+services:
+  inventory:
+    <<: *worker
+    build:
+      context: ..
+      dockerfile: lab7/Dockerfile
+    command: ["uvicorn", "deployment:inventory", "--host", "0.0.0.0", "--no-access-log"]
+    networks: [inventory_net]
+
+  assessment:
+    <<: *worker
+    command: ["uvicorn", "deployment:assessment", "--host", "0.0.0.0", "--no-access-log"]
+    networks: [assessment_net]
+
+  coordinator:
+    <<: *sandbox
+    entrypoint: ["python", "deployment.py"]
+    depends_on:
+      inventory:
+        condition: service_healthy
+      assessment:
+        condition: service_healthy
+    networks: [inventory_net, assessment_net]
+
+networks:
+  inventory_net:
+    internal: true
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  assessment_net:
+    internal: true
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated

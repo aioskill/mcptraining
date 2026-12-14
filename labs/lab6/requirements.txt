@@ -1,0 +1,5 @@
+-r ../requirements.txt
+mysql-connector-python==26.10.0
+sqlglot==30.40.0
+langchain-openai==1.8.9
+python-dotenv==1.2.4

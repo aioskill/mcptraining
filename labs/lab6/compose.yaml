@@ -1,0 +1,20 @@
+name: mcp-mysql-lab
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/01-training.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD=workshop-read-only mysql --protocol=TCP -h 127.0.0.1
+          -u mcp_reader -Nse 'SELECT COUNT(*) FROM mcp_inventory.applications'
+      interval: 3s
+      timeout: 5s
+      retries: 25
