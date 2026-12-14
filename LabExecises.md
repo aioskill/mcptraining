@@ -87,6 +87,9 @@ and an assessment prompt. Inspector starts it over `stdio`, lists its tools, and
 `lookup_application` with the ID you supply.
 
 ```bash
+
+source .venv/bin/activate
+
 npx -y @modelcontextprotocol/inspector@2.18.0 --cli \
   --method tools/list -- .venv/bin/python lab2/local_server.py
 
