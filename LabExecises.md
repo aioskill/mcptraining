@@ -1197,6 +1197,19 @@ In a separate optional exercise, start the OAuth client as reader-a with `--writ
 
 *After your evidence review*
 
+For a complete reset after all labs, stop the foreground MCP server and client
+terminals. From `labs/`, preview and then run the root reset script:
+
+```bash
+bash ../reset-env.sh --dry-run
+bash ../reset-env.sh
+```
+
+It removes the lab Docker containers and volumes, generated state and archives,
+learner `participant.py` files, `labs/.env`, the virtual environment, and the Lab 6
+query log under `/tmp/`. Save learner work or API settings elsewhere first if
+you need them. The lab source files and Docker images remain available.
+
 1. Exit interactive clients with quit and foreground Python processes with Ctrl+C. Close the disposable browser.
 2. Stop the workshop Compose project, remove its generated realm volume, and stop nginx from the labs directory.
 
