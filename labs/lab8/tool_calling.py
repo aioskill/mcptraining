@@ -74,7 +74,7 @@ tools = [multiply, divide]
 model = ChatOpenAI(
     model=os.environ['OPENAI_MODEL'],
     reasoning_effort="none",
-    callbacks=[LLMTraceHandler()],
+    #callbacks=[LLMTraceHandler()],
 )
 
 # Create ReAct Agent executor

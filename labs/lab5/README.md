@@ -28,3 +28,9 @@ inspect a cross-engagement application while its review request is pending.
 
 The implementation is in [`store.py`](store.py) and
 [`../lab4/protected_server.py`](../lab4/protected_server.py).
+
+## Optional: ask the user to confirm
+
+[`elicit_server.py`](elicit_server.py) and [`elicit_client.py`](elicit_client.py) show
+MCP elicitation, where a tool pauses and asks the user to confirm. They run on their own
+with `.venv/bin/python lab5/elicit_client.py` from `labs/`. See Part E in the workbook.

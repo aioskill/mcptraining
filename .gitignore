@@ -2,3 +2,5 @@ labs/.env
 *.ppt
 *.pptx
 *.docx
+myprojects/
+/.idea

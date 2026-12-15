@@ -66,7 +66,7 @@ Expect the version checks to succeed and the port check to show no listeners for
 | `lab2/` | Complete the starter and compare it with the supplied MCP server. |
 | `lab3/` | Create the lab certificates and start the nginx TLS reverse proxy. |
 | `lab4/` | Generate the Keycloak realm and run the protected MCP server. |
-| `lab5/` | Provision approvals and inspect the capstone audit log. |
+| `lab5/` | Provision approvals, inspect the capstone audit log and try the elicitation demo. |
 | `lab6/` | Run the read-only MySQL server, safety checks, and natural-language client. |
 | `lab7/` | Deploy and test the coordinator and two sandboxed workers. |
 | `common/` | `client.py` exercises the MCP server. `settings.py` holds shared paths, URLs, scopes, and test identities. |
@@ -1121,6 +1121,56 @@ with APP-100 and APP-200 at revision `1`.
 
 To reset Keycloak sign-ins or reload session settings, use the separate
 [Keycloak reset command](labs/lab4/README.md) from Lab 4.
+
+## Lab 5 · Ask the user to confirm (elicitation)
+
+*Part E · Optional · 15 min*
+
+Part C used a second person to approve a change. **Elicitation** is the lighter
+pattern: while a tool is running, the MCP server pauses and asks the *same* user
+a question through the client. The client shows the question, the user answers,
+and the tool continues. No login, token or second account is involved, so this
+part runs on its own and does not need the protected stack.
+
+| Term | Meaning |
+| --- | --- |
+| Elicitation | A server-to-client request for input from the user during a tool call. |
+| Form | The question and its fields. The client builds the prompt from the server's schema. Fields are simple: text, number, yes/no or a choice. |
+| Action | The user's answer: \`accept\` (with the form values), \`decline\` (no) or \`cancel\` (dismissed without choosing). |
+| Capability | A client announces during \`initialize\` that it can answer elicitation. A server must not ask a client that has not. |
+
+From \`labs/\`, read the two files first. In \`lab5/elicit_server.py\`, find the
+\`ctx.elicit(...)\` call in \`retire_application\`. In \`lab5/elicit_client.py\`, find
+the callback that answers it.
+
+### Say yes, then say no
+
+Run the client and answer the question yourself.
+
+\`\`\`bash
+.venv/bin/python lab5/elicit_client.py
+\`\`\`
+
+Enter \`yes\` and a reason. Expect \`Retired APP-100\` and the later lookup to show
+\`retired\`. Run it again, enter \`no\`, then once more and press Enter without typing.
+Expect \`Not retired: the user chose decline\` and then \`cancel\`, with the status
+still \`in_review\`. The server restarts with each run, so the record resets.
+
+### Connect without elicitation support
+
+\`\`\`bash
+.venv/bin/python lab5/elicit_client.py --no-elicitation
+\`\`\`
+
+Expect \`isError=True\` with \`CONFIRMATION_UNAVAILABLE\` and an unchanged record.
+The server fails closed: when it cannot ask, it does not act.
+
+### Debrief
+
+1. Which two answers leave the record unchanged, and how does the server tell them apart from \`accept\`?
+2. Why does the tool refuse to continue when the client cannot ask?
+3. Run \`--answer accept\`. No person was asked. What does this show about relying on elicitation as the only protection for a risky action? Which Lab 5 control still applies to a real deployment?
+4. The MCP specification says a server must not use a form to request passwords or API keys. Where should such a secret be collected instead?
 
 ## Capstone evidence sheet
 
