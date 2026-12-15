@@ -16,30 +16,6 @@ class Application(BaseModel):
     status: str
 
 
-class UpdateBookingRequest(BaseModel):
-    booking_id: str
-    updated_date: str
-
-class UpdateBookingResponse(BaseModel):
-    acknowledged: bool
-
-# Booking.com use case
-
-# @mcp.tool()
-# def list_bookings(user_id:str) -> UpdateBookingResponse:
-#     pass
-#
-#
-# @mcp.tool()
-# def get_booking_detail(booking_id:str) -> UpdateBookingResponse:
-#     pass
-#
-#
-# @mcp.tool()
-# def update_booking(request: UpdateBookingRequest) -> UpdateBookingResponse:
-#     pass
-
-
 @mcp.tool()
 def lookup_application(app_id: str) -> Application:
     """Look up one synthetic application by its APP-NNN identifier."""

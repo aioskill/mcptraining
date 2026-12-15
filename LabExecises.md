@@ -39,24 +39,7 @@ on Ubuntu 24.04 x86-64. It installs missing tools, creates the shared `.venv`, a
 prepares Inspector, the Docker images, and the optional Lab 6 model. After it finishes,
 change to `labs/` and run `source .venv/bin/activate`.
 
-If you are preparing the environment manually, use the commands below to check the
-prerequisites, create the Python environment, and cache Inspector and the Lab 4 images.
 
-```bash
-cd labs
-python3 --version
-node --version
-nginx -v
-openssl version
-docker compose version
-docker info --format '{{.ServerVersion}}'
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-npx -y @modelcontextprotocol/inspector@2.18.0 --version
-docker compose -f lab4/compose.yaml pull
-ss -ltn '( sport = :8443 or sport = :8444 or sport = :18080 or sport = :18081'\
-' or sport = :18765 )'
-```
 
 Expect the version checks to succeed and the port check to show no listeners for an unused lab. On Ubuntu, python3-venv provides venv when it is absent. Ask the instructor to release a conflicting port or provide a clean workstation. Use the workstation's existing Docker access policy.
 
